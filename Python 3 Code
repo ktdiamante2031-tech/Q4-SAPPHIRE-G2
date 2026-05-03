@@ -1,0 +1,85 @@
+"""
+Allowance Saver And Budgeting Machine 
+By : Cheska Nicole Ranay, Martine Jan Plaza, and Kaleb Tyler Andre' Diamante
+
+This Python Machine is to help scholars with their money so they dont spend
+all of it in one day but it will not force scholars to spend only that amount
+it is just to advise the scholar or person to spend that amount per day so they can 
+money
+
+"""
+
+
+# Function 1: Logic to calculate the daily limit
+def CalculateDailySpendable(allowance, spent, save_goal, days):
+    """Calculates how much a user can spend daily."""
+    remaining_balance = (allowance - save_goal) - spent
+    return remaining_balance / days
+
+# Function 2: Logic to determine the spending status
+def GetSpendingStatus(daily_limit, original_avg):
+    """Categorizes the user based on their remaining budget."""
+    if daily_limit <= 0:
+        return "OVERSPENDER (No funds remaining!)"
+    elif daily_limit < (original_avg * 0.4):
+        return "HEAVY SPENDER (Budget is critical.)"
+    elif daily_limit < (original_avg * 0.8):
+        return "MODERATE SPENDER (On track.)"
+    else:
+        return "LIGHT SPENDER (Plenty of budget left.)"
+
+# Main Program
+print("Initializing Allowance Saver Machine")
+first_name = input("Please enter your first name.: ")
+last_name = input("Please enter your last name.: ")
+print(f"\nGood day, {first_name} {last_name}!")
+
+#  Loop Structure
+loop_control = 2
+while loop_control == 2:
+    #  Input Validation 
+    try:
+        print("\n--- FINANCIAL DATA ---")
+        total_allowance = float(input("Enter total allowance: "))
+        amount_spent = float(input("Enter amount spent: "))
+        days_remaining = int(input("Enter days remaining: "))
+        
+        if days_remaining <= 0:
+            print("Error: Days must be greater than zero.")
+            continue
+
+        print("\n--- OPTIONS ---")
+        print("1. Set a Savings Goal")
+        print("2. Simple Daily Split")
+        user_choice = int(input("Select option (1 or 2): "))
+
+        #  Selection Structure
+        savings_target = 0
+        if user_choice == 1:
+            savings_target = float(input("How much do you want to save?: "))
+        elif user_choice != 2:
+            print("Invalid choice. Defaulting to Simple Daily Split.")
+
+        #  Processing (Using our Functions)
+        original_baseline = total_allowance / days_remaining
+        daily_amount = CalculateDailySpendable(total_allowance, amount_spent, savings_target, days_remaining)
+        current_status = GetSpendingStatus(daily_amount, original_baseline)
+
+        # Output
+        print("\n--- YOUR DAILY REPORT ---")
+        print(f"Daily Spendable: {round(daily_amount, 2)}")
+        print(f"Status: {current_status}")
+        print("-------------------------")
+
+    except ValueError:
+        print("Invalid input! Please enter numbers only.")
+        continue # Restarts the loop for valid input
+
+    # Loop Control
+    print("\nWould you like to try again?")
+    try:
+        loop_control = int(input("INPUT 2 TO CONTINUE, OR ANY OTHER NUMBER TO EXIT: "))
+    except ValueError:
+        loop_control = 0
+
+print(f"\nThank you for using the machine, {first_name} {last_name}!")
